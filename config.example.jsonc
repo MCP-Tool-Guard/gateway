@@ -1,0 +1,39 @@
+{
+  "$schema": "./atg.schema.json",
+  "version": 2,
+  "port": 8787,
+  "upstreams": {
+    // Example Streamable HTTP upstream MCP server:
+    "my-server": {
+      "transport": "http",
+      "url": "http://127.0.0.1:9000/mcp",
+    },
+    // Example stdio upstream MCP server:
+    // "filesystem": {
+    //   "transport": "stdio",
+    //   "command": "npx",
+    //   "args": ["-y", "@modelcontextprotocol/server-filesystem", "."],
+    // },
+  },
+  "security": {
+    // Built-in System One is enabled when omitted. This minimal example opts out
+    // until you configure a key and explicit non-confidential consent.
+    // To enable System One, set:
+    //   "enabled": true,
+    //   "key": { "keychain": "system-one-api-key" }, // or { "plaintext": "..." }
+    //   "consent": true
+    // System One sends metadata, operation goals, and tool results remotely.
+    // Use only non-confidential data.
+    "builtin": { "system-one": { "enabled": false, "toolScope": { "mode": "all" } } },
+    // Register external HTTP or NLIP security extensions here, e.g.:
+    // "extensions": {
+    //   "policy": {
+    //     "transport": "http", // or "nlip"
+    //     "endpoint": "http://127.0.0.1:8790/check",
+    //     "hooks": ["tool.beforeCall"],
+    //     "toolScope": { "mode": "all" },
+    //   },
+    // },
+    "extensions": {},
+  },
+}

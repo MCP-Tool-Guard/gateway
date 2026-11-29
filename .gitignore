@@ -1,0 +1,14 @@
+node_modules/
+.local/
+.audit/
+dist/
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+playwright-report/
+.playwright-cli/
+test-results/
+*.log
+.DS_Store

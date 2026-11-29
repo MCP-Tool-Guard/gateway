@@ -1,0 +1,20 @@
+{
+  "name": "@atg/security-system-one",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "dev": "tsx src/dev.ts",
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@atg/instruction-verifier": "workspace:*",
+    "@atg/nlip-sdk": "workspace:*",
+    "@hono/node-server": "^2.1.6",
+    "effect": "^4.1.2",
+    "hono": "^4.13.16",
+    "tsx": "^4.23.15"
+  }
+}

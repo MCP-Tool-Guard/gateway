@@ -1,0 +1,120 @@
+[
+  {
+    "input": {
+      "Format": "TEXT",
+      "SubFormat": "English",
+      "Content": "hello",
+      "Message_Type": "control"
+    },
+    "valid": true,
+    "expected": {
+      "messagetype": "control",
+      "format": "text",
+      "subformat": "English",
+      "content": "hello"
+    }
+  },
+  {
+    "input": {
+      "format": "structured",
+      "subformat": "json",
+      "content": {
+        "nested": [
+          true,
+          null,
+          1.5
+        ]
+      }
+    },
+    "valid": true,
+    "expected": {
+      "format": "structured",
+      "subformat": "json",
+      "content": {
+        "nested": [
+          true,
+          null,
+          1.5
+        ]
+      }
+    }
+  },
+  {
+    "input": {
+      "format": "text",
+      "subformat": "English",
+      "content": "null fields",
+      "messagetype": null,
+      "submessages": null
+    },
+    "valid": true,
+    "expected": {
+      "format": "text",
+      "subformat": "English",
+      "content": "null fields"
+    }
+  },
+  {
+    "input": {
+      "format": "text",
+      "subformat": "English",
+      "content": "tokens",
+      "submessages": [
+        {
+          "Format": "TOKEN",
+          "SubFormat": "conversation_peer",
+          "Content": "opaque",
+          "Label": null
+        }
+      ]
+    },
+    "valid": true,
+    "expected": {
+      "format": "text",
+      "subformat": "English",
+      "content": "tokens",
+      "submessages": [
+        {
+          "format": "token",
+          "subformat": "conversation_peer",
+          "content": "opaque"
+        }
+      ]
+    }
+  },
+  {
+    "input": {
+      "format": "text",
+      "FORMAT": "text",
+      "subformat": "English",
+      "content": "duplicate"
+    },
+    "valid": false
+  },
+  {
+    "input": {
+      "format": "text",
+      "subformat": "English",
+      "content": "unknown",
+      "unexpected": 1
+    },
+    "valid": false
+  },
+  {
+    "input": {
+      "format": "text",
+      "subformat": "English",
+      "content": "empty",
+      "submessages": []
+    },
+    "valid": false
+  },
+  {
+    "input": {
+      "format": "unknown",
+      "subformat": "English",
+      "content": "bad format"
+    },
+    "valid": false
+  }
+]

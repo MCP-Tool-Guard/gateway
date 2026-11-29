@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>ATG chat</title>
+    <link rel="stylesheet" href="/static/style.css" />
+    <script src="/static/app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header class="connection" aria-label="Connection and model status">
+        <div class="transport-switch" role="group" aria-label="Protocol">
+          <button type="button" id="transport-mcp" data-transport="mcp" aria-pressed="true">
+            MCP
+          </button>
+          <button type="button" id="transport-nlip" data-transport="nlip" aria-pressed="false">
+            NLIP
+          </button>
+        </div>
+        <span id="mcp">Connecting…</span>
+        <button id="retry" type="button" aria-label="Reconnect">Reconnect</button>
+        <span id="model"></span>
+        <span id="state" role="status">Ready</span>
+      </header>
+      <section id="messages" aria-label="Conversation" aria-live="polite"></section>
+      <div class="composer-dock">
+        <p id="error" role="alert" hidden></p>
+        <form id="composer">
+          <label class="sr-only" for="prompt">Message</label>
+          <textarea
+            id="prompt"
+            rows="2"
+            maxlength="12000"
+            placeholder="Message"
+            required
+          ></textarea>
+          <div class="compose-actions">
+            <button type="button" id="stop" hidden>Stop</button>
+            <button id="send" type="submit" disabled>Send</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </body>
+</html>

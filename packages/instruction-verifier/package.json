@@ -1,0 +1,1 @@
+{"name":"@atg/instruction-verifier","version":"0.1.0","type":"module","exports":"./src/index.ts","scripts":{"build":"tsc","typecheck":"tsc --noEmit"},"dependencies":{"effect":"^4.1.2","@atg/nlip-sdk":"workspace:*"}}
